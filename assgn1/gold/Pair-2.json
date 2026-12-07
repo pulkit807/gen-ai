@@ -1,0 +1,21 @@
+{
+  "pair_id": "Pair-2",
+  "domain": "computer science (recommender systems)",
+  "paper_a": {
+    "title": "Neural Collaborative Filtering",
+    "authors": "Xiangnan He, Lizi Liao, Hanwang Zhang, Liqiang Nie, Xia Hu, Tat-Seng Chua",
+    "year": 2017,
+    "doi_or_url": "https://doi.org/10.1145/3038912.3052569"
+  },
+  "paper_b": {
+    "title": "Neural Collaborative Filtering vs. Matrix Factorization Revisited",
+    "authors": "Steffen Rendle, Walid Krichene, Li Zhang, John Anderson",
+    "year": 2020,
+    "doi_or_url": "https://arxiv.org/abs/2005.09683"
+  },
+  "conflicting_claim": "Whether a similarity function learned by an MLP (NCF / NeuMF) outperforms a plain dot product (matrix factorization) for collaborative filtering on MovieLens and Pinterest.",
+  "conflict_type": "replication_failure",
+  "evidence_a": "Sec. 4.2, Fig. 4 and Fig. 5: NeuMF significantly outperforms the baselines eALS and BPR on MovieLens and Pinterest (about +4.5% and +4.9% relative HR@10/NDCG@10 on average). Sec. 4.4, Tables 3-4: stacking more MLP layers improves performance.",
+  "evidence_b": "Sec. 3.1-3.3, Fig. 2: Paper B re-runs the NCF protocol (same MovieLens 1M and Pinterest splits, same leave-one-out evaluation with HR@10 and NDCG@10, same loss and negative sampling) and finds a properly tuned dot-product MF is best on all metrics and all embedding sizes but one; MLP and NeuMF are clearly worse. Table 1 compares the original numbers with MF. Sec. 3.5: the revised experiments give no evidence that an MLP-learned similarity is superior. Sec. 4, Fig. 3: an MLP has difficulty learning a dot product. Sec. 5: serving cost.",
+  "explanation": "Paper B repeats the experiments of Paper A on the same datasets, splits and metrics, and does not reproduce the claimed advantage of learned similarities. B attributes the difference to hyperparameter selection: with the dot-product model properly set up, it beats the MLP and NeuMF results that A reported. A later study failing to reproduce an earlier result under the same protocol is a replication failure."
+}

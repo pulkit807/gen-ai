@@ -1,0 +1,21 @@
+{
+  "pair_id": "Pair-1",
+  "domain": "computer science (deep learning optimization)",
+  "paper_a": {
+    "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+    "authors": "Sergey Ioffe, Christian Szegedy",
+    "year": 2015,
+    "doi_or_url": "https://arxiv.org/abs/1502.03167"
+  },
+  "paper_b": {
+    "title": "How Does Batch Normalization Help Optimization?",
+    "authors": "Shibani Santurkar, Dimitris Tsipras, Andrew Ilyas, Aleksander Madry",
+    "year": 2018,
+    "doi_or_url": "https://arxiv.org/abs/1805.11604"
+  },
+  "conflicting_claim": "Why BatchNorm speeds up training: Paper A attributes it to reducing internal covariate shift (stabilising the distribution of layer inputs); Paper B argues that distributional stability has little to do with it and that BatchNorm instead smooths the optimization landscape.",
+  "conflict_type": "contradictory_results",
+  "evidence_a": "Sec. 1-2 define internal covariate shift (ICS) as the change in the distribution of layer inputs during training and motivate BatchNorm as the fix. Sec. 4.1, Fig. 1(b,c): on MNIST, the input distributions to a sigmoid layer are more stable with BatchNorm, and the BatchNorm network trains faster and reaches higher accuracy (Fig. 1a).",
+  "evidence_b": "Sec. 2.1, Fig. 2: 'noisy' BatchNorm, which injects time-varying, non-zero-mean, non-unit-variance noise to destroy distributional stability, still nearly matches standard BatchNorm's training performance. Sec. 2.2, Fig. 3: ICS measured as the change in gradients (cosine angle and l2 difference) is similar or even worse with BatchNorm. Sec. 3.1-3.2, Fig. 4 and Sec. 4 (theorems): BatchNorm improves the Lipschitzness of the loss and of its gradients (a smoother landscape), which allows larger learning rates.",
+  "explanation": "Both papers agree that BatchNorm makes training faster; they disagree about the mechanism. Paper A claims the benefit comes from reducing ICS and shows more stable activation distributions as support. Paper B tests this claim directly: deliberately re-introducing distribution shift does not remove the benefit, and under a gradient-based definition of ICS BatchNorm networks show no reduction in ICS. B therefore contradicts A's causal explanation and proposes a different one (landscape smoothness). Part of the disagreement is also definitional (distribution change in A versus gradient change in B), but B's noisy-BatchNorm experiment is a direct contradiction of the causal claim, so I label it contradictory_results."
+}

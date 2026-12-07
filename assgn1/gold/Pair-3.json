@@ -1,0 +1,21 @@
+{
+  "pair_id": "Pair-3",
+  "domain": "computer science (deep learning optimization)",
+  "paper_a": {
+    "title": "The Marginal Value of Adaptive Gradient Methods in Machine Learning",
+    "authors": "Ashia C. Wilson, Rebecca Roelofs, Mitchell Stern, Nathan Srebro, Benjamin Recht",
+    "year": 2017,
+    "doi_or_url": "https://arxiv.org/abs/1705.08292"
+  },
+  "paper_b": {
+    "title": "On Empirical Comparisons of Optimizers for Deep Learning",
+    "authors": "Dami Choi, Christopher J. Shallue, Zachary Nado, Jaehoon Lee, Chris J. Maddison, George E. Dahl",
+    "year": 2019,
+    "doi_or_url": "https://arxiv.org/abs/1910.05446"
+  },
+  "conflicting_claim": "Whether adaptive gradient methods (Adam, RMSProp, AdaGrad) generalize worse than SGD / momentum in deep learning: Paper A says they do; Paper B says that with a sufficiently general hyperparameter search space they never underperform SGD or momentum.",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Sec. 4.1: only the initial step size and the step-decay scheme are tuned (grid search); the other hyperparameters, such as Adam's epsilon and beta values, stay at their defaults. Sec. 4.2, Fig. 1 (CIFAR-10, VGG): best SGD test error is 7.65 +/- 0.14% against 9.60 +/- 0.19% for the best adaptive method (RMSProp), with Adam at 9.78%. Sec. 4.3-4.4, Fig. 2: SGD also gives the lowest test loss on character-level language modelling and the best development F1/perplexity in constituency parsing (RMSProp and HB trail closely in places). Sec. 5 concludes that adaptive methods are not advantageous.",
+  "evidence_b": "Sec. 4.3, Fig. 3: using the code from Paper A and A's protocol (grid search over the learning rate only), Paper B reproduces the worse test error of Adam and RMSProp. When it additionally tunes epsilon and the momentum parameters with random search, all optimizers reach nearly identical test error. Sec. 4.2, Fig. 1-2: across four workloads a more general optimizer never underperforms the one it can approximate. Sec. 3: Adam includes momentum as a special case, so a fair comparison needs a search space that does not break this inclusion. Sec. 4.3, Fig. 4 reaches the same conclusion for the CNN on CIFAR-100 and the LSTM on War and Peace.",
+  "explanation": "Both papers observe the same data point: with Paper A's narrow tuning protocol, Adam-type methods do worse than SGD. They disagree about what it means. Paper B shows that the ranking is an artefact of the hyperparameter search space (in particular, leaving Adam's epsilon and related parameters untuned): once these are tuned, the gap disappears and adaptive methods match or beat SGD. The conflict therefore comes from differences in experimental method, not from an irreproducible result, which is why I label it methodological_disagreement rather than replication_failure."
+}

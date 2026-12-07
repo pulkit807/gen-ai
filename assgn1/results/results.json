@@ -1,0 +1,122 @@
+[
+  {
+    "pair_id": "Pair-1",
+    "strategy": "S1_zero_shot",
+    "gold_type": "contradictory_results",
+    "conflicting_claim": "Batch Normalization improves training by reducing internal covariate shift versus Batch Normalization improves training by smoothing the optimization landscape, with little impact from distributional stability.",
+    "conflict_type": "definition_scope_mismatch",
+    "explanation": "Paper A attributes the success of Batch Normalization to its ability to stabilize the distribution of layer inputs (internal covariate shift), thereby enabling higher learning rates and regularization. Paper B challenges this view, arguing that the primary benefit arises from the smoother optimization landscape induced by Batch Normalization, and that distributional stability plays a minor role. Thus, the two papers disagree on the fundamental mechanism underlying Batch Normalization’s effectiveness."
+  },
+  {
+    "pair_id": "Pair-1",
+    "strategy": "S2_few_shot",
+    "gold_type": "contradictory_results",
+    "conflicting_claim": "Paper A claims that Batch Normalization’s effectiveness stems from reducing internal covariate shift, whereas Paper B argues that the key benefit is the smoothing of the optimization landscape, not distributional stability.",
+    "conflict_type": "methodological_disagreement",
+    "explanation": "Both studies observe that BatchNorm accelerates and stabilizes training, but they attribute this success to different mechanisms. Paper A attributes the improvement to mitigating internal covariate shift, implying that normalizing layer inputs is the core benefit. Paper B shows that the distributional stability has little impact, instead demonstrating that BatchNorm makes the loss surface smoother, which leads to more predictable gradients and faster convergence. Thus the disagreement lies in the proposed explanation for BatchNorm’s effectiveness rather than in its empirical performance."
+  },
+  {
+    "pair_id": "Pair-1",
+    "strategy": "S3_structured",
+    "gold_type": "contradictory_results",
+    "conflicting_claim": "Batch Normalization improves training by reducing internal covariate shift versus by smoothing the optimization landscape.",
+    "conflict_type": "definition_scope_mismatch",
+    "explanation": "Paper A attributes BatchNorm’s success to its ability to normalize layer inputs and thereby reduce internal covariate shift, claiming this stabilizes training and allows higher learning rates. Paper B challenges this view, showing that changes in input distributions have little effect on performance, and instead demonstrates that BatchNorm smooths the loss surface, leading to more stable gradients and faster convergence. The two papers therefore disagree on the underlying mechanism, not on the fact that BatchNorm works. This disagreement arises from differing interpretations of what constitutes the key effect of BatchNorm, effectively a mismatch in the definition of its mechanism."
+  },
+  {
+    "pair_id": "Pair-1",
+    "strategy": "S4_multi_shot",
+    "gold_type": "contradictory_results",
+    "conflicting_claim": "Whether Batch Normalization’s effectiveness is primarily due to reducing internal covariate shift or to smoothing the optimization landscape.",
+    "conflict_type": "methodological_disagreement",
+    "explanation": "Paper A attributes the speedup and accuracy gains of BatchNorm to its ability to stabilize layer input distributions, thereby mitigating internal covariate shift. Paper B demonstrates that controlling input distribution has little impact, and instead shows that BatchNorm smooths the loss surface, producing more predictable gradients. Thus the two papers disagree on the fundamental mechanism behind BatchNorm’s success, not on its empirical performance."
+  },
+  {
+    "pair_id": "Pair-1",
+    "strategy": "S5_two_stage",
+    "gold_type": "contradictory_results",
+    "conflicting_claim": "Batch Normalization improves training by reducing internal covariate shift versus by smoothing the optimization landscape.",
+    "conflict_type": "definition_scope_mismatch",
+    "explanation": "Paper A asserts that the primary benefit of Batch Normalization is the mitigation of internal covariate shift, which stabilizes layer inputs and allows higher learning rates. Paper B challenges this view, arguing that the key advantage lies instead in the smoothing of the optimization landscape, leading to more predictable gradients. The two papers therefore disagree on the fundamental mechanism behind Batch Normalization’s success, not on its empirical performance. This disagreement reflects a mismatch in how each study defines and interprets the causal factors driving improved training."
+  },
+  {
+    "pair_id": "Pair-2",
+    "strategy": "S1_zero_shot",
+    "gold_type": "replication_failure",
+    "conflicting_claim": "Using a multilayer perceptron to model user–item interactions yields better recommendation performance than a simple dot product.",
+    "conflict_type": "contradictory_results",
+    "explanation": "Paper A reports that replacing the inner product with an MLP within the NCF framework significantly improves recommendation accuracy on two datasets. In contrast, Paper B demonstrates that, with proper hyperparameter tuning, a plain dot product outperforms the learned MLP similarity, and that MLPs are difficult to train and costly to deploy. Thus, the two studies present opposing empirical findings regarding the effectiveness of MLP-based interaction functions."
+  },
+  {
+    "pair_id": "Pair-2",
+    "strategy": "S2_few_shot",
+    "gold_type": "replication_failure",
+    "conflicting_claim": "Whether a learned similarity function via a multilayer perceptron (MLP) improves collaborative filtering performance compared to a simple dot product.",
+    "conflict_type": "contradictory_results",
+    "explanation": "Paper A reports that replacing the dot product with an MLP within the Neural Collaborative Filtering framework yields significant performance gains on real‑world datasets, especially with deeper networks. Paper B, re‑examining the same experiments, finds that a properly tuned dot product actually outperforms the MLP‑based similarity, and that MLPs are difficult to train and computationally expensive. Thus the two studies reach opposite conclusions about the effectiveness of MLPs for modeling user‑item interactions."
+  },
+  {
+    "pair_id": "Pair-2",
+    "strategy": "S3_structured",
+    "gold_type": "replication_failure",
+    "conflicting_claim": "Whether a neural network-based interaction function (MLP) improves recommendation performance over a simple dot product in collaborative filtering.",
+    "conflict_type": "contradictory_results",
+    "explanation": "Paper A reports that replacing the dot product with an MLP yields significant performance gains, while Paper B demonstrates that, with proper hyperparameter tuning, a simple dot product actually outperforms the MLP and is more efficient. The two studies use different experimental setups and tuning strategies, leading to opposite findings on the same research question."
+  },
+  {
+    "pair_id": "Pair-2",
+    "strategy": "S4_multi_shot",
+    "gold_type": "replication_failure",
+    "conflicting_claim": "Whether replacing the dot‑product interaction in collaborative filtering with a multilayer perceptron (MLP) improves recommendation accuracy.",
+    "conflict_type": "contradictory_results",
+    "explanation": "Paper A reports that the MLP‑based Neural Collaborative Filtering (NCF) framework yields significant performance gains over state‑of‑the‑art methods, implying that learned similarities outperform the traditional dot product. Paper B, re‑examining the same experiments, finds that with proper hyper‑parameter tuning a simple dot product actually outperforms the MLP, and that MLPs are difficult to train and costly to deploy. Thus the two studies present opposing conclusions about the effectiveness of MLP‑based interaction functions in recommender systems."
+  },
+  {
+    "pair_id": "Pair-2",
+    "strategy": "S5_two_stage",
+    "gold_type": "replication_failure",
+    "conflicting_claim": "A neural‑network based interaction function (MLP) improves recommendation accuracy over a simple dot product.",
+    "conflict_type": "contradictory_results",
+    "explanation": "Paper A reports that replacing the inner product with an MLP yields significant performance gains and that deeper layers further help. Paper B re‑examines the same setting, tunes hyperparameters carefully, and finds that a plain dot product actually outperforms the MLP, challenging the earlier claim. The disagreement stems from opposite empirical findings on the same research question, with Paper B’s results contradicting those of Paper A."
+  },
+  {
+    "pair_id": "Pair-3",
+    "strategy": "S1_zero_shot",
+    "gold_type": "methodological_disagreement",
+    "conflicting_claim": "Adaptive gradient methods generalize worse than SGD/momentum, whereas adaptive methods never underperform momentum or gradient descent when properly tuned.",
+    "conflict_type": "contradictory_results",
+    "explanation": "Paper A demonstrates that, on both synthetic and real deep‑learning tasks, adaptive optimizers such as AdaGrad, RMSProp, and Adam can converge to solutions with substantially higher test error than SGD, even when training loss is low. In contrast, Paper B reports that, given sufficiently extensive hyper‑parameter search, adaptive methods never perform worse than their non‑adaptive counterparts and can match or exceed their performance. The two studies therefore present opposing empirical conclusions about the generalization quality of adaptive optimizers under comparable training regimes."
+  },
+  {
+    "pair_id": "Pair-3",
+    "strategy": "S2_few_shot",
+    "gold_type": "methodological_disagreement",
+    "conflicting_claim": "Adaptive optimizers such as Adam, RMSProp, and AdaGrad generalize worse than SGD, whereas properly tuned adaptive optimizers never underperform SGD or momentum.",
+    "conflict_type": "contradictory_results",
+    "explanation": "Paper A presents theoretical and empirical evidence that adaptive methods can converge to solutions with high test error, even when training loss is low, and reports worse generalization than SGD. Paper B argues that the apparent underperformance is due to insufficient hyper‑parameter tuning; when the search space is expanded, adaptive optimizers match or exceed the performance of SGD and momentum. Thus the two studies report opposing findings about the relative generalization quality of adaptive optimizers."
+  },
+  {
+    "pair_id": "Pair-3",
+    "strategy": "S3_structured",
+    "gold_type": "methodological_disagreement",
+    "conflicting_claim": "Adaptive optimization methods generalize worse than SGD/momentum versus adaptive methods never underperforming momentum/SGD.",
+    "conflict_type": "methodological_disagreement",
+    "explanation": "Paper A concludes that adaptive optimizers produce poorer generalization based on a constructed problem and limited hyperparameter settings. Paper B demonstrates that when hyperparameters are tuned comprehensively, adaptive methods match or exceed the performance of momentum/SGD, suggesting the observed differences stem from experimental setup rather than inherent algorithmic properties."
+  },
+  {
+    "pair_id": "Pair-3",
+    "strategy": "S4_multi_shot",
+    "gold_type": "methodological_disagreement",
+    "conflicting_claim": "Whether adaptive gradient optimizers (AdaGrad, RMSProp, Adam) generalize worse than standard optimizers such as SGD or momentum when training deep neural networks.",
+    "conflict_type": "contradictory_results",
+    "explanation": "Paper A reports that adaptive methods often converge to solutions with substantially higher test error than SGD, even on simple over‑parameterized problems, and that they generalize worse in practice. Paper B, by contrast, shows that with adequate hyper‑parameter tuning adaptive optimizers never underperform momentum or SGD, and can match or exceed their performance. The two studies therefore present opposing empirical findings on the relative generalization quality of adaptive optimizers."
+  },
+  {
+    "pair_id": "Pair-3",
+    "strategy": "S5_two_stage",
+    "gold_type": "methodological_disagreement",
+    "conflicting_claim": "Adaptive optimizers generalize worse than SGD, whereas adaptive optimizers never underperform SGD or momentum.",
+    "conflict_type": "contradictory_results",
+    "explanation": "Paper A reports that adaptive methods such as AdaGrad, RMSProp, and Adam converge to solutions with high test error, even on a simple binary classification task, and that they generalize worse than SGD in deep learning experiments. In contrast, Paper B finds that when the hyperparameter search space is properly expanded, adaptive optimizers consistently match or exceed the performance of momentum and SGD, never underperforming them. The disagreement stems from opposing empirical findings on the same research question, with each study presenting results that directly contradict the other."
+  }
+]
